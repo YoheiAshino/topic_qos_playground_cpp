@@ -54,11 +54,11 @@ ros2 launch topic_qos_playground_cpp demo.launch.py reliable:=false depth:=10
 
 ### 観測結果（要点）
 - best_effort
--- ros2 topic hz の値が揺れやすく、受信が間引かれる
--- Subscriberが追いつけない場合、最新データへ即座に切り替わる
+    - ros2 topic hz の値が揺れやすく、受信が間引かれる
+    - Subscriberが追いつけない場合、最新データへ即座に切り替わる
 - reliable
---メッセージ欠落は抑えられやすい
---条件によっては遅延が蓄積し、ログ出力が遅れてまとめて出るなど「詰まる」方向の挙動が見られる
+    - メッセージ欠落は抑えられやすい
+    - 条件によっては遅延が蓄積し、ログ出力が遅れてまとめて出るなど「詰まる」方向の挙動が見られる
 
 ### 設計メモ / Design Notes
 - 制御入力や状態推定など「欠落が致命的な経路」では reliable が有効
@@ -68,7 +68,7 @@ ros2 launch topic_qos_playground_cpp demo.launch.py reliable:=false depth:=10
 Python版: （Day3で作成後にリンク予定）
 
 ### Next
- Python版（同一仕様）を作成し、C++/Pythonの実装・挙動の比較を追記
- 欠番検出（連番ギャップ）を追加し、dropをログで可視化
- publish周期・subscriber処理時間をパラメータ化
+- Python版（同一仕様）を作成し、C++/Pythonの実装・挙動の比較を追記
+- 欠番検出（連番ギャップ）を追加し、dropをログで可視化
+- publish周期・subscriber処理時間をパラメータ化
 
